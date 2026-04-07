@@ -26,12 +26,12 @@ int main(int argc, char *argv[])
 
     renderer = SDL_CreateRenderer(window, -1, 0);
 
-    // Circle 1 (auto moving)
+    
     int x1 = 0;
     int y1 = 300;
     int r1 = 30;
 
-    // Circle 2 (controlled)
+
     int x2 = width / 2;
     int y2 = 0;
     int r2 = 40;
@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
             if (e.type == SDL_QUIT)
                 running = 0;
 
-            // keyboard control for second circle
+    
             if (e.type == SDL_KEYDOWN)
             {
                 switch (e.key.keysym.sym)
@@ -69,12 +69,12 @@ int main(int argc, char *argv[])
             }
         }
 
-        // move first circle
+        
         x1 += 2;
         if (x1 > width)
             x1 = 0;
 
-        // collision detection
+        
         int dx = x1 - x2;
         int dy = y1 - y2;
         int dist = sqrt(dx * dx + dy * dy);
@@ -84,15 +84,15 @@ int main(int argc, char *argv[])
         else
             collision = 0;
 
-        // background color change on collision
+        
         if (collision)
-            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255); // red
+            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255); 
         else
-            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);   // black
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);   
 
         SDL_RenderClear(renderer);
 
-        // draw circle 1
+        
         SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
         for (int i = 0; i < 360; i++)
         {
@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
             SDL_RenderDrawPoint(renderer, x, y);
         }
 
-        // draw circle 2
+    
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         for (int i = 0; i < 360; i++)
         {
